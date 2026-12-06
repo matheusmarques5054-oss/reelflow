@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReelFlow — Central de Reels</title>
+<style>
+:root{--bg:#0c0d12;--panel:#151720;--panel2:#1c1f2b;--line:#292d3a;--muted:#9298aa;--text:#f4f5fa;--purple:#9874ff;--green:#4bd6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,Arial}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;background:var(--purple);color:white;font-weight:650}
+button.secondary{background:#252938;border:1px solid var(--line);color:#e9e9f2}button:disabled{opacity:.45;cursor:not--allowed}
+.layout{display:flex;min-height:100vh}.side{width:245px;padding:24px 16px;background:#101118;border-right:1px solid var(--line);flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:850;letter-spacing:.08em;margin:4px 8px 36px}.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#b18aff,#6945d9);display:grid;place-items:center;font-size:18px}
+.smallcap{font-size:10px;color:#747b8f;letter-spacing:.15em;font-weight:800;margin:24px 10px 10px}
+nav button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;color:#aeb3c3;margin:3px 0;font-weight:550}nav button.active,nav button:hover{background:#242333;color:white}
+.main{max-width:1440px;width:100%;margin:auto;padding:30px 36px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.eyebrow{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:.14em}.muted{color:var(--muted)}h1{font-size:28px;margin:7px 0}h2{font-size:17px;margin:0 0 6px}.topright{display:flex;gap:10px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px}.stat{font-size:27px;font-weight:800;margin-top:12px}.statlabel{color:var(--muted);font-size:12px}.icon{font-size:20px;color:#bba8ff}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:17px}.section{margin-top:24px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.notice{border:1px solid #3c315d;background:#201b31;color:#d8ccff;padding:13px 15px;border-radius:12px;margin:18px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.field{display:flex;flex-direction:column;gap:7px;margin:13px 0}.field label{font-size:12px;color:#aeb3c3}.field input,.field textarea,.field select{background:#10121a;border:1px solid var(--line);border-radius:9px;color:white;padding:11px;outline:none;width:100%}.field textarea{min-height:80px;resize:vertical}
+.drop{border:1px dashed #56506e;background:#191725;border-radius:13px;padding:25px;text-align:center;color:#c7c0dd}.drop input{max-width:100%;margin-top:12px}
+.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;background:#191c26;border:1px solid var(--line);border-radius:11px;padding:12px;gap:12px}.tag{font-size:11px;color:var(--green);background:#173329;padding:5px 8px;border-radius:20px}
+.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#232635}.tabs button.chosen{background:#7153d4}
+footer{color:#777e90;font-size:11px;margin:28px 0}
+@media(max-width:900px){.side{width:190px}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.main{padding:24px 18px}}
+@media(max-width:620px){.layout{display:block}.side{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:4px 8px 12px}.side nav{display:flex;overflow:auto}.side nav button{white-space:nowrap;width:auto}.smallcap{display:none}.main{padding:20px 14px}.top{align-items:flex-start;gap:12px;flex-direction:column}.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+ <div class="brand"><div class="mark">▶</div> REELFLOW</div>
+ <div class="smallcap">CENTRAL DE CONTEÚDO</div>
+ <nav id="nav">
+  <button class="active" data-page="home">▦ Visão geral</button><button data-page="accounts">◎ Contas Instagram</button><button data-page="library">▣ Biblioteca de vídeos</button><button data-page="schedule">◷ Agendamentos</button>
+ </nav>
+ <div class="smallcap">SISTEMA</div><nav><button data-page="settings">⚙ Configurações</button></nav>
+</aside>
+<main class="main">
+ <div class="top"><div><div class="eyebrow">PAINEL DE CONTROLE</div><h1 id="pageTitle">Seu conteúdo, organizado.</h1><div class="muted" id="pageSub">Gerencie contas, vídeos e publicações em um só lugar.</div></div><div class="topright"><span class="tag" id="connectionStatus">● Preparando conexão</span></div></div>
+ <section id="home" class="page">
+  <div class="notice">✨ Organize campanhas e programe vários Reels de uma só vez. A conexão real com a Meta será ativada após configurar seu aplicativo e credenciais.</div>
+  <div class="grid">
+   <div class="card"><div class="icon">◎</div><div class="stat" id="statAccounts">0</div><div class="statlabel">Contas adicionadas</div></div>
+   <div class="card"><div class="icon">▣</div><div class="stat" id="statVideos">0</div><div class="statlabel">Vídeos selecionados</div></div>
+   <div class="card"><div class="icon">◷</div><div class="stat" id="statSchedules">0</div><div class="statlabel">Agendamentos locais</div></div>
+   <div class="card"><div class="icon">↗</div><div class="stat">—</div><div class="statlabel">Publicações reais (após integração)</div></div>
+  </div>
+  <div class="cols">
+   <div class="panel"><div class="row"><div><h2>Comece por aqui</h2><div class="muted">Prepare sua primeira campanha</div></div></div><div class="actions" style="margin-top:18px"><button onclick="go('library')">＋ Adicionar vídeos</button><button class="secondary" onclick="go('accounts')">Conectar Instagram</button></div></div>
+   <div class="panel"><h2>Próximas etapas</h2><div class="list" style="margin-top:12px"><div class="item">1. Configurar app Meta <span class="tag">Pendente</span></div><div class="item">2. Autorizar conta profissional <span class="tag">Pendente</span></div><div class="item">3. Programar campanha <span class="tag">Pronto para testar</span></div></div></div>
+  </div>
+ </section>
+ <section id="accounts" class="page hidden">
+  <div class="panel"><div class="row"><div><h2>Contas do Instagram</h2><div class="muted">A autorização oficial será feita pela Meta — nunca informe sua senha do Instagram aqui.</div></div><button onclick="metaInfo()">Conectar com a Meta</button></div><div class="notice">A conexão OAuth ainda precisa das credenciais do aplicativo Meta (App ID, App Secret e URL de retorno).</div><div class="field"><label>Identificação da conta (para organização local)</label><input id="accountName" placeholder="@minhaempresa"></div><button class="secondary" onclick="addAccount()">Adicionar à lista de teste</button><div class="list section" id="accountList"></div></div>
+ </section>
+ <section id="library" class="page hidden">
+  <div class="panel"><h2>Biblioteca de vídeos</h2><div class="muted">Adicione vários arquivos MP4 ou MOV para montar sua fila.</div><div class="drop section">Arraste seus vídeos para cá ou selecione no dispositivo<br><input id="videoFiles" type="file" accept="video/mp4,video/quicktime" multiple></div><div class="list section" id="videoList"></div></div>
+ </section>
+ <section id="schedule" class="page hidden">
+  <div class="panel"><h2>Agendamento em lote</h2><div class="muted">Defina a campanha e distribua seus vídeos ao longo dos dias.</div>
+   <div class="field"><label>Vídeos da biblioteca</label><select id="videoSelect" multiple size="4"></select><small class="muted">Use Ctrl/Cmd para selecionar mais de um.</small></div>
+   <div class="field"><label>Contas de destino</label><select id="accountSelect" multiple size="3"></select></div>
+   <div class="field"><label>Legenda padrão</label><textarea id="caption" maxlength="2200" placeholder="Escreva a legenda dos seus Reels..."></textarea></div>
+   <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="field"><label>Data inicial</label><input id="startDate" type="date"></div>
+    <div class="field"><label>Horário</label><input id="startTime" type="time" value="09:00"></div>
+    <div class="field"><label>Intervalo (dias)</label><input id="interval" type="number" min="1" value="1"></div>
+   </div>
+   <div class="field"><label>Quantidade de publicações por dia</label><input id="perDay" type="number" min="1" value="1"></div>
+   <button onclick="createBatch()">Gerar agenda de teste</button>
+  </div>
+  <div class="panel section"><div class="row"><h2>Fila de publicações</h2><span class="tag" id="queueCount">0 itens</span></div><div class="list section" id="scheduleList"></div></div>
+ </section>
+ <section id="settings" class="page hidden">
+  <div class="panel"><h2>Integração com a Meta</h2><p class="muted">Para publicar automaticamente, é necessário criar um aplicativo no Meta for Developers, configurar o produto Instagram, OAuth, permissões de publicação e armazenamento de mídia acessível pelo servidor.</p><div class="list"><div class="item">App ID <span class="tag">Configuração necessária</span></div><div class="item">App Secret (somente no servidor) <span class="tag">Configuração necessária</span></div><div class="item">OAuth Redirect URI <span class="tag">Configuração necessária</span></div><div class="item">Revisão de permissões para contas de terceiros <span class="tag">Conforme o uso</span></div></div><div class="notice">Este protótipo não envia vídeos ao Instagram, não armazena tokens e não simula uma publicação concluída.</div></div>
+ </section>
+ <footer>REELFLOW • Protótipo de interface • Nenhuma publicação é enviada nesta versão.</footer>
+</main></div>
+<script type="module">
+import { supabase } from './src/supabase.js';
+const statusEl = document.getElementById('connectionStatus');
+if (supabase) {
+  statusEl.textContent = '● Supabase configurado';
+  statusEl.title = 'As variáveis do Supabase foram carregadas. O salvamento de dados será ativado na próxima etapa.';
+} else {
+  statusEl.textContent = '● Supabase não configurado';
+  statusEl.title = 'Confira VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY na Vercel.';
+}
+const state={accounts:[],videos:[],schedules:[]};
+const titles={home:['Seu conteúdo, organizado.','Gerencie contas, vídeos e publicações em um só lugar.'],accounts:['Contas do Instagram','Organize seus perfis e prepare a autorização oficial.'],library:['Biblioteca de vídeos','Todos os seus conteúdos em um só lugar.'],schedule:['Agendamentos','Monte campanhas e distribua Reels em lote.'],settings:['Configurações','Integrações e preferências do sistema.']};
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('pageTitle').textContent=titles[page][0];document.getElementById('pageSub').textContent=titles[page][1];if(page==='schedule')refreshSelects()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function metaInfo(){alert('A conexão oficial será ativada na etapa de integração: precisamos configurar o App ID, o App Secret no servidor e a URL OAuth. Não digite sua senha do Instagram neste protótipo.')}
+function addAccount(){let v=document.getElementById('accountName').value.trim();if(!v)return alert('Informe um @ para identificar a conta.');state.accounts.push(v);document.getElementById('accountName').value='';render(); }
+document.getElementById('videoFiles').addEventListener('change',e=>{[...e.target.files].forEach(f=>state.videos.push({name:f.name,size:f.size}));render()});
+function render(){document.getElementById('statAccounts').textContent=state.accounts.length;document.getElementById('statVideos').textContent=state.videos.length;document.getElementById('statSchedules').textContent=state.schedules.length;document.getElementById('accountList').innerHTML=state.accounts.map(a=>`<div class="item">${esc(a)} <span class="tag">Lista local</span></div>`).join('');document.getElementById('videoList').innerHTML=state.videos.map(v=>`<div class="item">▣ ${esc(v.name)} <span class="muted">${(v.size/1048576).toFixed(1)} MB</span></div>`).join('');refreshSelects();document.getElementById('scheduleList').innerHTML=state.schedules.map(s=>`<div class="item"><div><b>${esc(s.video)}</b><div class="muted">${esc(s.date)} às ${esc(s.time)} · ${esc(s.account)}</div></div><span class="tag">Rascunho local</span></div>`).join('');document.getElementById('queueCount').textContent=state.schedules.length+' itens'}
+function refreshSelects(){document.getElementById('videoSelect').innerHTML=state.videos.map((v,i)=>`<option value="${i}">${esc(v.name)}</option>`).join('');document.getElementById('accountSelect').innerHTML=state.accounts.map((a,i)=>`<option value="${i}">${esc(a)}</option>`).join('')}
+function createBatch(){let vids=[...document.getElementById('videoSelect').selectedOptions].map(o=>state.videos[+o.value]);let accts=[...document.getElementById('accountSelect').selectedOptions].map(o=>state.accounts[+o.value]);let date=document.getElementById('startDate').value,time=document.getElementById('startTime').value,interval=Math.max(1,+document.getElementById('interval').value||1),per=Math.max(1,+document.getElementById('perDay').value||1);if(!vids.length||!accts.length||!date)return alert('Selecione vídeos, contas e a data inicial.');let n=0;vids.forEach((v,i)=>accts.forEach(a=>{let d=new Date(date+'T12:00:00');d.setDate(d.getDate()+Math.floor(n/per)*interval);state.schedules.push({video:v.name,account:a,date:d.toLocaleDateString('pt-BR'),time,caption:document.getElementById('caption').value});n++}));render();alert('Agenda de demonstração criada. Nenhum conteúdo foi publicado.')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+// Mantém compatibilidade com os atributos onclick da interface original.
+Object.assign(window, { go, metaInfo, addAccount, createBatch });
+</script>
+</body></html>
